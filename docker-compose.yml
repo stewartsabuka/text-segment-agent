@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  redpanda:
+    image: docker.redpanda.com/redpanda/redpanda:latest
+    command: >-
+      redpanda start --overprovisioned --smp 1 --memory 1G --reserve-memory 0M --check=false
+      --kafka-addr PLAINTEXT://0.0.0.0:9092,PLAINTEXT_HOST://0.0.0.0:19092
+      --advertise-kafka-addr PLAINTEXT://redpanda:9092,PLAINTEXT_HOST://localhost:19092
+    ports:
+      - "19092:19092"
+      - "9092:9092"
+      - "9644:9644"
